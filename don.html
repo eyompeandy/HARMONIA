@@ -6,10 +6,8 @@
   <meta name="description" content="Découvrez comment soutenir les actions solidaires de Harmonia, en toute confiance.">
   <meta name="theme-color" content="#174d3b">
   <title>Soutenir Harmonia — Faire un don</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="alternate icon" type="image/jpeg" href="1.jpg">
+  <link rel="icon" href="Assets/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -38,5 +36,28 @@
     <a href="https://www.tiktok.com/@harmonai" target="_blank" rel="noopener noreferrer" aria-label="Harmonia sur TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.3a7.2 7.2 0 0 1-4.5-1.6v7.1a6.1 6.1 0 1 1-5.3-6.1v3.7a2.5 2.5 0 1 0 1.7 2.4V2.8h3.6a7.2 7.2 0 0 0 4.5 4.2v1.3Z"/></svg></a>
     <a href="https://www.youtube.com/@harmonai" target="_blank" rel="noopener noreferrer" aria-label="Harmonia sur YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
   </div></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Harmonia. Tous droits réservés.</span><span>Agir avec respect. Construire avec espoir.</span></div></footer>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNavigation = document.querySelector('.site-nav');
+
+    if (menuToggle && siteNavigation) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+        siteNavigation.classList.toggle('is-open', !expanded);
+      });
+
+      siteNavigation.addEventListener('click', event => {
+        if (event.target.closest('a')) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          siteNavigation.classList.remove('is-open');
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-year]').forEach(element => {
+      element.textContent = String(new Date().getFullYear());
+    });
+  </script>
 </body>
 </html>
